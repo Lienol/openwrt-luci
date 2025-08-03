@@ -16579,3 +16579,9 @@ msgstr "…"
 #: modules/luci-mod-network/htdocs/luci-static/resources/view/network/switch-vlan.js:926
 msgid "… and %d more."
 msgstr "… 及另外 %d 个。"
+
+msgid "CPU Info"
+msgstr "CPU 信息"
+
+msgid "CPU Used"
+msgstr "CPU 使用率"
