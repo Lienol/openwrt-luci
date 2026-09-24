@@ -9,7 +9,7 @@
 		document.addEventListener("luci-loaded", function() {
 			L.require('ui').then(function(ui) {
 				{% if (trigger_apply): %}
-					ui.changes.apply(true);
+					ui.changes.apply({{ lua_active ? false : true }});
 				{% elif (trigger_revert): %}
 					ui.changes.revert();
 				{% else %}
