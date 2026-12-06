@@ -695,3 +695,11 @@ msgstr "基于硬件的流量卸载，可能支持 NAT。"
 
 msgid "Requires hardware NAT support."
 msgstr "需要硬件 NAT 支持。"
+
+msgid "IPv6 Masquerading"
+msgstr "IPv6 动态伪装"
+
+msgid ""
+"Enable network address and port translation IPv6 (NAT6 or NAPT6) for "
+"outbound traffic on this zone."
+msgstr "为此区域出站流量开启 IPv6 地址和端口转换（NAT6 或 NAPT6）。"

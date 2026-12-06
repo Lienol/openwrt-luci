@@ -140,6 +140,11 @@ mdest.placeholder = "0.0.0.0/0"
 mdest:depends("family", "")
 mdest:depends("family", "ipv4")
 
+masq6 = s:taboption("advanced", Flag, "masq6", translate("IPv6 Masquerading"),
+	translate("Enable network address and port translation IPv6 (NAT6 or NAPT6) for outbound traffic on this zone."))
+masq6:depends("family", "")
+masq6:depends("family", "ipv6")
+
 s:taboption("advanced", Flag, "conntrack",
 	translate("Force connection tracking"))
 
