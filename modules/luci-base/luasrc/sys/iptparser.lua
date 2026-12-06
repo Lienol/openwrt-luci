@@ -323,7 +323,8 @@ function IptParser._parse_rules( self )
 
 					-- ip6tables opt column is usually zero-width
 					if self._family == 6 then
-						table.insert(rule_parts, 6, "--")
+						-- Broken or fixed? This appears to be a bug, so I’ve commented it out for now.
+						--table.insert(rule_parts, 6, "--")
 					end
 
 					rule_details["table"]       = tbl
