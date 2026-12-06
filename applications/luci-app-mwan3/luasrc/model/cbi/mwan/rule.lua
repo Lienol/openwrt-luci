@@ -106,4 +106,7 @@ function use_policy.cfgvalue(self, s)
 	return self.map:get(s, "use_policy") or "&#8212;"
 end
 
+enabled = mwan_rule:option(Flag, "enabled", translate("Enabled"))
+enabled.default = enabled.enabled
+
 return m

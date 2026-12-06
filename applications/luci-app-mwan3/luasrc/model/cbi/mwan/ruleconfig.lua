@@ -18,6 +18,9 @@ s = m:section(NamedSection, arg[1], "rule", "")
 s.addremove = false
 s.dynamic = false
 
+o = s:option(Flag, "enabled", translate("Enabled"))
+o.default = o.enabled
+
 o = s:option(ListValue, "family", translate("Internet Protocol"))
 o.default = ""
 o:value("", translate("IPv4 and IPv6"))
