@@ -9,6 +9,9 @@ m = Map("mwan3", translate("MWAN - Globals"))
 
 s = m:section(NamedSection, "globals", "globals", nil)
 
+o = s:option(Flag, "enabled", translate("Enabled"))
+o.default = o.enabled
+
 o = s:option(Value, "mmx_mask",
 	translate("Firewall mask"),
 	translate("Enter value in hex, starting with <code>0x</code>"))
