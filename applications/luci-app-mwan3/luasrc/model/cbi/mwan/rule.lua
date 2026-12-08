@@ -70,10 +70,36 @@ function mwan_rule.create(self, section)
 	end
 end
 
+family = mwan_rule:option(DummyValue, "family", translate("Internet Protocol"))
+family.rawhtml = true
+function family.cfgvalue(self, s)
+	local v = self.map:get(s, "family") or ""
+	if v == "ipv4" then return "IPv4" end
+	if v == "ipv6" then return "IPv6" end
+	return "IPv4+IPv6"
+end
+
+proto = mwan_rule:option(DummyValue, "proto", translate("Protocol"))
+proto.rawhtml = true
+function proto.cfgvalue(self, s)
+	local v = self.map:get(s, "proto") or "all"
+	if v == "all" then
+		return translate("All")
+	end
+	return v
+end
+
 src_ip = mwan_rule:option(DummyValue, "src_ip", translate("Source address"))
 src_ip.rawhtml = true
 function src_ip.cfgvalue(self, s)
-	return self.map:get(s, "src_ip") or "&#8212;"
+	local r = {}
+	local v = self.map:get(s, "src_ip")
+	if type(v) == "string" then
+		r[#r + 1] = v
+	else
+		r = v or {}
+	end
+	return #r > 0 and table.concat(r, "<br/>") or "&#8212;"
 end
 
 src_port = mwan_rule:option(DummyValue, "src_port", translate("Source port"))
@@ -85,7 +111,14 @@ end
 dest_ip = mwan_rule:option(DummyValue, "dest_ip", translate("Destination address"))
 dest_ip.rawhtml = true
 function dest_ip.cfgvalue(self, s)
-	return self.map:get(s, "dest_ip") or "&#8212;"
+	local r = {}
+	local v = self.map:get(s, "dest_ip")
+	if type(v) == "string" then
+		r[#r + 1] = v
+	else
+		r = v or {}
+	end
+	return #r > 0 and table.concat(r, "<br/>") or "&#8212;"
 end
 
 dest_port = mwan_rule:option(DummyValue, "dest_port", translate("Destination port"))
@@ -94,16 +127,14 @@ function dest_port.cfgvalue(self, s)
 	return self.map:get(s, "dest_port") or "&#8212;"
 end
 
-proto = mwan_rule:option(DummyValue, "proto", translate("Protocol"))
-proto.rawhtml = true
-function proto.cfgvalue(self, s)
-	return self.map:get(s, "proto") or "all"
-end
-
 use_policy = mwan_rule:option(DummyValue, "use_policy", translate("Policy assigned"))
 use_policy.rawhtml = true
 function use_policy.cfgvalue(self, s)
-	return self.map:get(s, "use_policy") or "&#8212;"
+	local v = self.map:get(s, "use_policy") or "&#8212;"
+	if v == "unreachable" then return translate("unreachable (reject)") end
+	if v == "blackhole" then return translate("blackhole (drop)") end
+	if v == "default" then return translate("default (use main routing table)") end
+	return v
 end
 
 enabled = mwan_rule:option(Flag, "enabled", translate("Enabled"))

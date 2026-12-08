@@ -37,7 +37,7 @@ o:value("tcp+udp")
 o:value("icmp")
 o:value("all", translate("All"))
 
-o = s:option(Value, "src_ip", translate("Source address"),
+o = s:option(DynamicList, "src_ip", translate("Source address"),
 	translate("Supports CIDR notation (eg \"192.168.100.0/24\") without quotes"))
 o.datatype = ipaddr
 
@@ -47,7 +47,7 @@ o:depends("proto", "tcp")
 o:depends("proto", "udp")
 o:depends("proto", "tcp+udp")
 
-o = s:option(Value, "dest_ip", translate("Destination address"),
+o = s:option(DynamicList, "dest_ip", translate("Destination address"),
 	translate("Supports CIDR notation (eg \"192.168.100.0/24\") without quotes"))
 o.datatype = ipaddr
 
@@ -57,15 +57,14 @@ o:depends("proto", "tcp")
 o:depends("proto", "udp")
 o:depends("proto", "tcp+udp")
 
-o = s:option(ListValue, "sticky", translate("Sticky"),
+o = s:option(Flag, "sticky", translate("Sticky"),
 	translate("Traffic from the same source IP address that previously matched this rule within the sticky timeout period will use the same WAN interface"))
 o.default = "0"
-o:value("1", translate("Yes"))
-o:value("0", translate("No"))
 
 o = s:option(Value, "timeout", translate("Sticky timeout"),
 	translate("Seconds. Acceptable values: 1-1000000. Defaults to 600 if not set"))
 o.datatype = "range(1, 1000000)"
+o:depends("sticky", true)
 
 o = s:option(Value, "ipset", translate("IPset"),
 	translate("Name of IPset rule. Requires IPset rule in /etc/dnsmasq.conf (eg \"ipset=/youtube.com/youtube\")"))
@@ -77,7 +76,7 @@ end
 o = s:option(Flag, "logging", translate("Logging"),
 	translate("Enables firewall rule logging (global mwan3 logging must also be enabled)"))
 
-o = s:option(Value, "use_policy", translate("Policy assigned"))
+o = s:option(ListValue, "use_policy", translate("Policy assigned"))
 m.uci:foreach("mwan3", "policy",
 	function(s)
 		o:value(s['.name'], s['.name'])
