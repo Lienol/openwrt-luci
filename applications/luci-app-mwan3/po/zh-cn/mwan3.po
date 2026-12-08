@@ -902,3 +902,12 @@ msgstr "不可达（拒绝）"
 
 #~ msgid "never"
 #~ msgstr "从不"
+
+msgid "Source Interface"
+msgstr "源接口"
+
+msgid "All"
+msgstr "所有"
+
+msgid "Local"
+msgstr "本机"

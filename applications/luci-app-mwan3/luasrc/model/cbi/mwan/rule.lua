@@ -89,6 +89,16 @@ function proto.cfgvalue(self, s)
 	return v
 end
 
+src_iface = mwan_rule:option(DummyValue, "src_iface", translate("Source Interface"))
+src_iface.rawhtml = true
+function src_iface.cfgvalue(self, s)
+	local v = self.map:get(s, "src_iface") or "&#8212;"
+	if v == "loopback" then
+		return translate("Local")
+	end
+	return v
+end
+
 src_ip = mwan_rule:option(DummyValue, "src_ip", translate("Source address"))
 src_ip.rawhtml = true
 function src_ip.cfgvalue(self, s)

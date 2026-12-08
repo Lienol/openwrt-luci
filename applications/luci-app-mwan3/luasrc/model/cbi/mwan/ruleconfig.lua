@@ -37,9 +37,16 @@ o:value("tcp+udp")
 o:value("icmp")
 o:value("all", translate("All"))
 
+o = s:option(ListValue, "src_iface", translate("Source Interface"))
+o:value("", translate("All"))
+o:value("loopback", translate("Local"))
+local wa = require "luci.tools.webadmin"
+wa.cbi_add_networks(o)
+
 o = s:option(DynamicList, "src_ip", translate("Source address"),
 	translate("Supports CIDR notation (eg \"192.168.100.0/24\") without quotes"))
 o.datatype = ipaddr
+o:depends({ src_iface = "loopback", ["!reverse"] = true })
 
 o = s:option(Value, "src_port", translate("Source port"),
 	translate("May be entered as a single or multiple port(s) (eg \"22\" or \"80,443\") or as a portrange (eg \"1024:2048\") without quotes"))
