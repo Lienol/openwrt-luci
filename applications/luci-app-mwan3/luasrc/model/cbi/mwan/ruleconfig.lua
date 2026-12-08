@@ -27,6 +27,16 @@ o:value("", translate("IPv4 and IPv6"))
 o:value("ipv4", translate("IPv4 only"))
 o:value("ipv6", translate("IPv6 only"))
 
+o = s:option(Value, "proto", translate("Protocol"),
+	translate("View the content of /etc/protocols for protocol description"))
+o.default = "all"
+o.rmempty = false
+o:value("tcp")
+o:value("udp")
+o:value("tcp+udp")
+o:value("icmp")
+o:value("all", translate("All"))
+
 o = s:option(Value, "src_ip", translate("Source address"),
 	translate("Supports CIDR notation (eg \"192.168.100.0/24\") without quotes"))
 o.datatype = ipaddr
@@ -35,6 +45,7 @@ o = s:option(Value, "src_port", translate("Source port"),
 	translate("May be entered as a single or multiple port(s) (eg \"22\" or \"80,443\") or as a portrange (eg \"1024:2048\") without quotes"))
 o:depends("proto", "tcp")
 o:depends("proto", "udp")
+o:depends("proto", "tcp+udp")
 
 o = s:option(Value, "dest_ip", translate("Destination address"),
 	translate("Supports CIDR notation (eg \"192.168.100.0/24\") without quotes"))
@@ -44,16 +55,7 @@ o = s:option(Value, "dest_port", translate("Destination port"),
 	translate("May be entered as a single or multiple port(s) (eg \"22\" or \"80,443\") or as a portrange (eg \"1024:2048\") without quotes"))
 o:depends("proto", "tcp")
 o:depends("proto", "udp")
-
-o = s:option(Value, "proto", translate("Protocol"),
-	translate("View the content of /etc/protocols for protocol description"))
-o.default = "all"
-o.rmempty = false
-o:value("all")
-o:value("tcp")
-o:value("udp")
-o:value("icmp")
-o:value("esp")
+o:depends("proto", "tcp+udp")
 
 o = s:option(ListValue, "sticky", translate("Sticky"),
 	translate("Traffic from the same source IP address that previously matched this rule within the sticky timeout period will use the same WAN interface"))
